@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-violet-900">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-5xl font-bold bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent mb-4">
+                🤖 AI Bot Maker
+            </h1>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                Generate powerful bots for Discord, Telegram, and Whop Chat using AI. 
+                No coding experience required!
+            </p>
+        </div>
+
+        <!-- Main Form -->
+        <div class="max-w-4xl mx-auto">
+            <div class="form-container mb-8">
+                <form id="botForm" class="space-y-6">
+                    <!-- Prompt Input -->
+                    <div>
+                        <label for="prompt" class="block text-lg font-semibold text-white mb-3">
+                            Describe your bot 🎯
+                        </label>
+                        <textarea 
+                            id="prompt" 
+                            name="prompt" 
+                            rows="4" 
+                            class="w-full p-4 bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-300"
+                            placeholder="Example: Create a Discord bot that sends daily memes, responds to !joke command with random jokes, and welcomes new members with a funny GIF"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <!-- Platform Selection -->
+                    <div>
+                        <label class="block text-lg font-semibold text-white mb-3">
+                            Choose Platform 🚀
+                        </label>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="platform-option">
+                                <input type="radio" id="discord" name="platform" value="discord" class="hidden" required>
+                                <label for="discord" class="platform-label">
+                                    <div class="platform-icon">💬</div>
+                                    <div>
+                                        <h3 class="font-bold text-lg">Discord</h3>
+                                        <p class="text-sm text-gray-300">Gaming & Community</p>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="platform-option">
+                                <input type="radio" id="telegram" name="platform" value="telegram" class="hidden">
+                                <label for="telegram" class="platform-label">
+                                    <div class="platform-icon">✈️</div>
+                                    <div>
+                                        <h3 class="font-bold text-lg">Telegram</h3>
+                                        <p class="text-sm text-gray-300">Messaging & Channels</p>
+                                    </div>
+                                </label>
+                            </div>
+                            
+                            <div class="platform-option">
+                                <input type="radio" id="whop" name="platform" value="whop" class="hidden">
+                                <label for="whop" class="platform-label">
+                                    <div class="platform-icon">💼</div>
+                                    <div>
+                                        <h3 class="font-bold text-lg">Whop Chat</h3>
+                                        <p class="text-sm text-gray-300">Business & Sales</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <div class="text-center">
+                        <button 
+                            type="submit" 
+                            id="generateBtn"
+                            class="generate-btn"
+                        >
+                            <span id="buttonText">✨ Generate Bot Code</span>
+                            <div id="loadingSpinner" class="loading-spinner hidden">
+                                <div class="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                            </div>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results" class="hidden">
+                <div class="form-container">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold text-white">🎉 Your Bot is Ready!</h2>
+                        <div class="flex gap-3">
+                            <button id="copyBtn" class="action-btn bg-blue-600 hover:bg-blue-700">
+                                📋 Copy Code
+                            </button>
+                            <button id="downloadBtn" class="action-btn bg-green-600 hover:bg-green-700">
+                                📦 Download ZIP
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Code Editor -->
+                    <div class="code-editor-container mb-6">
+                        <pre><code id="generatedCode" class="language-javascript"></code></pre>
+                    </div>
+                    
+                    <!-- Setup Instructions -->
+                    <div class="timeline-line">
+                        <h3 class="text-xl font-bold text-white mb-4">🚀 Setup Instructions</h3>
+                        <div id="setupInstructions" class="space-y-3 text-gray-300">
+                            <!-- Dynamic setup instructions will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="max-w-6xl mx-auto mt-16">
+            <h2 class="text-3xl font-bold text-center text-white mb-12">Why Choose AI Bot Maker?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="feature-card">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Lightning Fast</h3>
+                    <p class="text-gray-300">Generate production-ready bot code in seconds, not hours</p>
+                </div>
+                <div class="feature-card">
+                    <div class="text-4xl mb-4">🎨</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Customizable</h3>
+                    <p class="text-gray-300">Describe exactly what you want and get tailored code</p>
+                </div>
+                <div class="feature-card">
+                    <div class="text-4xl mb-4">🚀</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Ready to Deploy</h3>
+                    <p class="text-gray-300">Complete with package.json, README, and setup guide</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center mt-16 pb-8">
+            <p class="text-gray-400">Built with ❤️ using AI • Free & Open Source</p>
+        </footer>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>
